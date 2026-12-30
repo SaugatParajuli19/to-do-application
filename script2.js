@@ -1,6 +1,3 @@
-/* There were minor bugs in the guided coding we did in the lab which is fixed in this 
-code */
-
 let noteForm = document.getElementById('container_add_note')
 let noteInput = document.getElementById('txt_add_note')
 let notes = document.querySelector('.notes')
@@ -27,7 +24,7 @@ for(let i = 1; i <= counter; i++)
 
 
 noteForm.addEventListener('submit', function(e){
-    e.preventDefault() /* Prevents default reload of page */
+    e.preventDefault() 
     
     counter = counter + 1
     localStorage.setItem('counter', counter)
@@ -43,14 +40,13 @@ noteForm.addEventListener('submit', function(e){
 notes.addEventListener('click', function(e){
 
     let container = e.target.closest('.container_new_note')
-    //Delete 
+    
     if(e.target.classList.contains("btn_delete"))
     {
         let key = container.getAttribute('data-key')
         localStorage.removeItem(key)
         localStorage.removeItem(`${key}_checked`)
-        //counter = counter - 1
-        //localStorage.setItem('counter',counter)
+        
         container.remove()
     }
 })
